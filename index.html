@@ -1,0 +1,181 @@
+<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<style>
+body{margin:0;font-family:Arial;background:#ff6b9d;color:#fff}
+.page{display:none;min-height:100vh;justify-content:center;align-items:center;flex-direction:column;padding:20px;box-sizing:border-box}
+.page.active{display:flex}
+.card{background:rgba(255,255,255,.2);padding:25px;border-radius:20px;text-align:center}
+img{width:160px;height:160px;object-fit:cover;border-radius:15px;margin:8px}
+button{padding:12px 22px;border:none;border-radius:25px}
+button{
+  padding:12px 22px;
+  border:none;
+  border-radius:25px;
+}
+
+/* PASTE HERE */
+
+.heart{
+  position:fixed;
+  bottom:-50px;
+  font-size:24px;
+  animation:floatUp 8s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:0;}
+  10%{opacity:1;}
+  100%{transform:translateY(-110vh);opacity:0;}
+}
+.petal{
+    position:fixed;
+    top:-50px;
+    font-size:24px;
+    pointer-events:none;
+    animation:fall 8s linear infinite;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-50px) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+.firework{
+    position:fixed;
+    font-size:30px;
+    pointer-events:none;
+    animation:boom 1.5s ease-out forwards;
+}
+
+@keyframes boom{
+    0%{
+        transform:scale(0);
+        opacity:1;
+    }
+    100%{
+        transform:scale(3);
+        opacity:0;
+    }
+}
+.ring{
+    font-size:70px;
+    animation:ringPulse 1.5s infinite;
+    margin-bottom:15px;
+}
+
+@keyframes ringPulse{
+    0%{
+        transform:scale(1) rotate(0deg);
+    }
+    50%{
+        transform:scale(1.3) rotate(15deg);
+    }
+    100%{
+        transform:scale(1) rotate(0deg);
+    }
+}
+</style>
+</style></head><body>
+<audio controls><source src="Music/music.mp3" type="audio/mpeg"></audio>
+<div id="p1" class="page active"><div class="card"><h1>A Special Surprise ❤️</h1><button onclick="showPage('p2')">Continue</button></div></div>
+<div id="p2" class="page"><div class="card"><h2>Dear Sindhu ❤️</h2>
+
+<p id="loveLetter"></p><img id="slideshow" src="Images/photo1.jpg"><br><button onclick="showPage('p3')">Next</button></div></div>
+<div id="p3" class="page"><div class="card"><div class="ring">💍</div><h2>Will You Be Mine Forever? 💍</h2><button onclick="firework(); setTimeout(function(){ showPage('p4'); },1500);">
+    YES ❤️
+</button><button id="no">NO 💔</button></div></div>
+<div id="p4" class="page"><div class="card"><h1>​❤️ Yayy! ❤️
+​Thank You Sindhu ❤️
+​I promise to love, respect, care and always stand beside you. Forever ❤️</h1></div></div>
+<script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+const no=document.getElementById('no');
+no.addEventListener('click',function(){
+this.style.position='fixed';
+this.style.left=Math.random()*(window.innerWidth-100)+'px';
+this.style.top=Math.random()*(window.innerHeight-50)+'px';
+});
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (5 + Math.random() * 4) + "s";
+    heart.style.fontSize = (20 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function () {
+        heart.remove();
+    }, 9000);
+}
+
+setInterval(createHeart, 500);
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.innerHTML = "🌹";
+
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+    petal.style.fontSize = (20 + Math.random() * 15) + "px";
+
+    document.body.appendChild(petal);
+
+    setTimeout(function () {
+        petal.remove();
+    }, 10000);
+}
+
+setInterval(createPetal, 800);
+function firework() {
+    for (let i = 0; i < 20; i++) {
+        const f = document.createElement("div");
+        f.className = "firework";
+        f.innerHTML = "✨";
+
+        f.style.left = Math.random() * window.innerWidth + "px";
+        f.style.top = Math.random() * window.innerHeight + "px";
+
+        document.body.appendChild(f);
+
+        setTimeout(() => {
+            f.remove();
+        }, 1500);
+    }
+}
+const photos = [
+    "Images/photo1.jpg",
+    "Images/photo2.jpg"
+];
+
+let currentPhoto = 0;
+
+setInterval(function () {
+    currentPhoto = (currentPhoto + 1) % photos.length;
+    document.getElementById("slideshow").src = photos[currentPhoto];
+}, 2500);
+const message =
+"Dear Sindhu ❤️\n\nYou came into my life as my best friend. Every smile, every laugh, and every moment with you became special to me. I hope our friendship grows into a lifetime of happiness together. ❤️";
+
+let i = 0;
+
+function typeLetter() {
+    if (i < message.length) {
+        document.getElementById("loveLetter").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeLetter, 45);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", typeLetter);
+</script></body></html>
